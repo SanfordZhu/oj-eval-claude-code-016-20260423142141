@@ -54,21 +54,21 @@ struct DB {
 int main(){
     ios::sync_with_stdio(false); cin.tie(nullptr);
     DB db; db.load();
-    int n; if(!(cin>>n)) return 0; string cmd, key; int val;
+    int n; if(!(cin>>n)) return 0; string cmd, key; int val; bool dirty=false;
     for(int i=0;i<n;i++){
         cin>>cmd;
         if(cmd=="insert"){
             cin>>key>>val;
             auto &s = db.m[key];
             s.insert(val);
-            db.save();
+            dirty=true;
         } else if(cmd=="delete"){
             cin>>key>>val;
             auto it = db.m.find(key);
             if (it!=db.m.end()){
                 it->second.erase(val);
                 if (it->second.empty()) db.m.erase(it);
-                db.save();
+                dirty=true;
             }
         } else if(cmd=="find"){
             cin>>key;
@@ -80,5 +80,6 @@ int main(){
             }
         }
     }
+    if (dirty) db.save();
     return 0;
 }
